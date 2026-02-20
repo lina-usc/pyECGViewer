@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecg_viewer"
+version = "2.0.0"
+description = "ECG Viewer - Python port of the MATLAB ECG Viewer (J. Ramshur)"
+license = {file = "LICENSE"}
+requires-python = ">=3.9"
+dependencies = [
+    "PySide6>=6.5",
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "PyWavelets>=1.4",
+]
+
+[project.scripts]
+ecg-viewer = "ecg_viewer.app:main"
+
+[tool.setuptools.packages.find]
+include = ["ecg_viewer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
